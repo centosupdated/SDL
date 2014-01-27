@@ -1,6 +1,6 @@
 Name:       SDL
 Version:    1.2.15
-Release:    9%{?dist}
+Release:    11%{?dist}
 Summary:    A cross-platform multimedia library
 Group:      System Environment/Libraries
 URL:        http://www.libsdl.org/
@@ -140,6 +140,12 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_libdir}/lib*.a
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.2.15-11
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.2.15-10
+- Mass rebuild 2013-12-27
+
 * Wed Jun 19 2013 Petr Pisar <ppisar@redhat.com> - 1.2.15-9
 - Add sdl-config(1) manual page (bug #948864)
 
