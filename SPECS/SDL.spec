@@ -1,6 +1,6 @@
 Name:       SDL
 Version:    1.2.15
-Release:    11%{?dist}
+Release:    14%{?dist}
 Summary:    A cross-platform multimedia library
 Group:      System Environment/Libraries
 URL:        http://www.libsdl.org/
@@ -22,6 +22,9 @@ Patch2:     SDL-1.2.15-x11-Bypass-SetGammaRamp-when-changing-gamma.patch
 Patch3:     SDL-1.2.15-const_XData32.patch
 # sdl-config(1) manual from Debian, rh948864
 Patch4:     SDL-1.2.15-add_sdl_config_man.patch
+# Do not use backing store by default, sdl2383, rh1073057, rh1245417
+# rejected by upstream
+Patch5:     SDL-1.2.15-no-default-backing-store.patch
 
 BuildRequires:  alsa-lib-devel
 BuildRequires:  audiofile-devel
@@ -80,6 +83,7 @@ applications.
 %patch2 -p1 -b .gamma
 %patch3 -p1 -b .XData32
 %patch4 -p1 -b .sdl_config_man
+%patch5 -p1 -b .backing_store
 for F in CREDITS; do 
     iconv -f iso8859-1 -t utf-8 < "$F" > "${F}.utf"
     touch --reference "$F" "${F}.utf"
@@ -140,6 +144,15 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_libdir}/lib*.a
 
 %changelog
+* Wed Jul 29 2015 Petr Pisar <ppisar@redhat.com> - 1.2.15-14
+- Do not harness backing store by default. Export SDL_VIDEO_X11_BACKINGSTORE
+  environment variable to enable it.
+- Resolves: rhbz#1245417
+
+* Tue Jun 10 2014 Petr Pisar <ppisar@redhat.com> - 1.2.15-13
+- Add support for ppc64le architecture (bug #1119370)
+- bump version to match changelog
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.2.15-11
 - Mass rebuild 2014-01-24
 
