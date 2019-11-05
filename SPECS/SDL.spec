@@ -10,7 +10,7 @@
 
 Name:       SDL
 Version:    1.2.15
-Release:    32%{?dist}
+Release:    35%{?dist}
 Summary:    A cross-platform multimedia library
 URL:        http://www.libsdl.org/
 # The license of the file src/video/fbcon/riva_mmio.h is bad, but the contents
@@ -44,6 +44,8 @@ Patch6:     SDL-1.2.15-SDL_EnableUNICODE_drops_keyboard_events.patch
 Patch7:     SDL-1.2.15-vec_perm-ppc64le.patch
 #fixed upstream
 Patch8:	    0001-Fixed-bug-4108-Missing-break-statements-in-SDL_CDRes.patch
+#fixes for small errors
+Patch9:	    0001-fix-small-errors-detected-by-coverity.patch
 
 BuildRequires:  alsa-lib-devel
 %if %{with arts}
@@ -119,6 +121,7 @@ applications.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
 for F in CREDITS; do 
     iconv -f iso8859-1 -t utf-8 < "$F" > "${F}.utf"
     touch --reference "$F" "${F}.utf"
@@ -195,6 +198,18 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_libdir}/lib*.a
 
 %changelog
+* Mon May 27 2019 Wim Taymans <wtaymans@redhat.com> - 1.2.15-35
+- Rebuild after gating
+- Resolves: rhbz#1602687
+
+* Tue Apr 30 2019 Wim Taymans <wtaymans@redhat.com> - 1.2.15-34
+- Rebuild
+- Resolves: rhbz#1602687
+
+* Mon Apr 29 2019 Wim Taymans <wtaymans@redhat.com> - 1.2.15-33
+- Small fixes for problems found by coverity
+- Resolves: rhbz#1602687
+
 * Thu Aug 16 2018 Wim Taymans <wtaymans@redhat.com> - 1.2.15-32
 - Fix wrong fall throughs in cdrom
 - Resolves: rhbz#1602687
