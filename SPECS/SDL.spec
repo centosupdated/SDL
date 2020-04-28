@@ -10,7 +10,7 @@
 
 Name:       SDL
 Version:    1.2.15
-Release:    36%{?dist}
+Release:    37%{?dist}
 Summary:    A cross-platform multimedia library
 URL:        http://www.libsdl.org/
 # The license of the file src/video/fbcon/riva_mmio.h is bad, but the contents
@@ -202,6 +202,10 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_libdir}/lib*.a
 
 %changelog
+* Thu Nov 21 2019 Wim Taymans <wtaymans@redhat.com> - 1.2.15-37
+- Rebuild
+- Resolves: rhbz#1756279
+
 * Fri Aug 30 2019 Petr Pisar <ppisar@redhat.com> - 1.2.15-36
 - Fix CVE-2019-13616 (a heap buffer over-read in BlitNtoN) (bug #1747237)
 - Resolves: rhbz#1756279
