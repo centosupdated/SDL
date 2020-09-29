@@ -1,6 +1,6 @@
 Name:       SDL
 Version:    1.2.15
-Release:    16%{?dist}
+Release:    17%{?dist}
 Summary:    A cross-platform multimedia library
 Group:      System Environment/Libraries
 URL:        http://www.libsdl.org/
@@ -27,6 +27,19 @@ Patch4:     SDL-1.2.15-add_sdl_config_man.patch
 Patch5:     SDL-1.2.15-no-default-backing-store.patch
 # upstream bug #4538, in upstream after 1.2.15
 Patch6:    SDL-1.2.15-CVE-2019-13616-validate_image_size_when_loading_BMP_files.patch
+
+Patch7:    0001-CVE-2019-7572-Fix-a-buffer-overread-in-IMA_ADPCM_nib.patch
+Patch8:    0002-CVE-2019-7578-Fix-a-buffer-overread-in-InitIMA_ADPCM.patch
+Patch9:    0003-CVE-2019-7574-Fix-a-buffer-overread-in-IMA_ADPCM_dec.patch
+Patch10:   0004-CVE-2019-7577-Fix-a-buffer-overread-in-MS_ADPCM_deco.patch
+Patch11:   0005-CVE-2019-7577-Fix-a-buffer-overread-in-MS_ADPCM_nibb.patch
+Patch12:   0006-CVE-2019-7572-Fix-a-buffer-overwrite-in-IMA_ADPCM_de.patch
+Patch13:   0007-CVE-2019-7573-CVE-2019-7576-Fix-buffer-overreads-in-.patch
+Patch14:   0008-CVE-2019-7575-Fix-a-buffer-overwrite-in-MS_ADPCM_dec.patch
+Patch15:   0009-CVE-2019-7635-Reject-BMP-images-with-pixel-colors-ou.patch
+Patch16:   0010-CVE-2019-7638-CVE-2019-7636-Refuse-loading-BMP-image.patch
+Patch17:   0011-CVE-2019-7637-Fix-in-integer-overflow-in-SDL_Calcula.patch
+Patch18:   0001-Don-t-use-C99-features.patch
 
 BuildRequires:  alsa-lib-devel
 BuildRequires:  audiofile-devel
@@ -87,6 +100,18 @@ applications.
 %patch4 -p1 -b .sdl_config_man
 %patch5 -p1 -b .backing_store
 %patch6 -p1 -b .0006
+%patch7 -p1 -b .0007
+%patch8 -p1 -b .0008
+%patch9 -p1 -b .0009
+%patch10 -p1 -b .0010
+%patch11 -p1 -b .0011
+%patch12 -p1 -b .0012
+%patch13 -p1 -b .0013
+%patch14 -p1 -b .0014
+%patch15 -p1 -b .0015
+%patch16 -p1 -b .0016
+%patch17 -p1 -b .0017
+%patch18 -p1 -b .0018
 
 for F in CREDITS; do
     iconv -f iso8859-1 -t utf-8 < "$F" > "${F}.utf"
@@ -148,6 +173,13 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_libdir}/lib*.a
 
 %changelog
+* Fri Feb 14 2020 Wim Taymans <wtaymans@redhat.com> - 1.2.15-17
+- Fix Some CVEs: CVE-2019-7572, CVE-2019-7573, CVE-2019-7574,
+  CVE-2019-7575, CVE-2019-7576, CVE-2019-7577, CVE-2019-7578,
+  CVE-2019-7635, CVE-2019-7636, CVE-2019-7637, CVE-2019-7638
+- Resolves: rhbz#1716201, rhbz#1716202, rhbz#1716206,
+- Resolves: rhbz#1716207, rhbz#1716208
+
 * Mon Dec 16 2019 Tomas Pelka <tpelka@redhat.com> - 1.2.15-16
 - Need to bump version to avoid conflict with 7.7.z build
 - Resolves: rhbz#1756277
