@@ -10,7 +10,7 @@
 
 Name:       SDL
 Version:    1.2.15
-Release:    37%{?dist}
+Release:    38%{?dist}
 Summary:    A cross-platform multimedia library
 URL:        http://www.libsdl.org/
 # The license of the file src/video/fbcon/riva_mmio.h is bad, but the contents
@@ -48,6 +48,18 @@ Patch8:	    0001-Fixed-bug-4108-Missing-break-statements-in-SDL_CDRes.patch
 Patch9:	    0001-fix-small-errors-detected-by-coverity.patch
 # upstream bug #4538, in upstream after 1.2.15
 Patch10:    SDL-1.2.15-CVE-2019-13616-validate_image_size_when_loading_BMP_files.patch
+
+Patch11:	0001-CVE-2019-7572-Fix-a-buffer-overread-in-IMA_ADPCM_nib.patch
+Patch12:	0002-CVE-2019-7578-Fix-a-buffer-overread-in-InitIMA_ADPCM.patch
+Patch13:	0003-CVE-2019-7574-Fix-a-buffer-overread-in-IMA_ADPCM_dec.patch
+Patch14:	0004-CVE-2019-7577-Fix-a-buffer-overread-in-MS_ADPCM_deco.patch
+Patch15:	0005-CVE-2019-7577-Fix-a-buffer-overread-in-MS_ADPCM_nibb.patch
+Patch16:	0006-CVE-2019-7572-Fix-a-buffer-overwrite-in-IMA_ADPCM_de.patch
+Patch17:	0007-CVE-2019-7573-CVE-2019-7576-Fix-buffer-overreads-in-.patch
+Patch18:	0008-CVE-2019-7575-Fix-a-buffer-overwrite-in-MS_ADPCM_dec.patch
+Patch19:	0009-CVE-2019-7635-Reject-BMP-images-with-pixel-colors-ou.patch
+Patch20:	0010-CVE-2019-7638-CVE-2019-7636-Refuse-loading-BMP-image.patch
+Patch21:	0011-CVE-2019-7637-Fix-in-integer-overflow-in-SDL_Calcula.patch
 
 BuildRequires:  alsa-lib-devel
 %if %{with arts}
@@ -125,6 +137,17 @@ applications.
 %patch8 -p1
 %patch9 -p1
 %patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
 
 for F in CREDITS; do 
     iconv -f iso8859-1 -t utf-8 < "$F" > "${F}.utf"
@@ -202,6 +225,12 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_libdir}/lib*.a
 
 %changelog
+* Mon Mar 23 2020 Wim Taymans <wtaymans@redhat.com> - 1.2.15-38
+- fix CVEs
+- Resolves: rhbz#1716209, rhbz#1716210, rhbz#1716211, rhbz#1716212,
+            rhbz#1716213, rhbz#1716214, rhbz#1716215, rhbz#1716216,
+	    rhbz#1716217, rhbz#1716218, rhbz#1716219
+
 * Thu Nov 21 2019 Wim Taymans <wtaymans@redhat.com> - 1.2.15-37
 - Rebuild
 - Resolves: rhbz#1756279
