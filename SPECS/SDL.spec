@@ -10,7 +10,7 @@
 
 Name:       SDL
 Version:    1.2.15
-Release:    38%{?dist}
+Release:    39%{?dist}
 Summary:    A cross-platform multimedia library
 URL:        http://www.libsdl.org/
 # The license of the file src/video/fbcon/riva_mmio.h is bad, but the contents
@@ -225,9 +225,9 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_libdir}/lib*.a
 
 %changelog
-* Tue Dec 15 2020 Owen Taylor <otaylor@redhat.com> - 1.2.15-38
-- Copy config.{sub,guess} from /usr/share/automake
-- Resolves: rhbz#1907508
+* Tue Dec 15 2020 Wim Taymans <wtaymans@redhat.com> - 1.2.15-39
+- copy config.{sub,guess} from /usr/share/automake
+- Resolves: rhbz#1907503
 
 * Mon Mar 23 2020 Wim Taymans <wtaymans@redhat.com> - 1.2.15-38
 - fix CVEs
